@@ -5,19 +5,29 @@ import com.preview.management_service.user.db.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
 public class UserService {
     @Autowired
-    UserRepository userRepository;
+    private UserRepository userRepository;
 
     public Optional<User> findById(UUID id){
         return userRepository.findById(id);
     }
 
-    public void save(User user){
-        userRepository.save(user);
+    public UUID create(User user){
+        userRepository.insert(user);
+        return user.id();
+    }
+
+    public void delete(UUID id){
+        userRepository.deleteById(id);
+    }
+
+    public List<User> findAll(){
+        return userRepository.findAll();
     }
 }

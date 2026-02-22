@@ -13,4 +13,5 @@ public record User(
         String email,
         Role role
 ) {
+
 }
