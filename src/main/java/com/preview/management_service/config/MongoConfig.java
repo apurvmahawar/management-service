@@ -12,9 +12,6 @@ public class MongoConfig {
     @Bean
     public MongoClientSettingsBuilderCustomizer uuidCustomizer() {
         return builder -> builder
-                .uuidRepresentation(UuidRepresentation.STANDARD)
-                .applyConnectionString(
-                new ConnectionString("mongodb://localhost:27017/management-service")
-        );
+                .uuidRepresentation(UuidRepresentation.STANDARD);
     }
 }

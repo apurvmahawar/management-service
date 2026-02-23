@@ -30,4 +30,13 @@ public class UserService {
     public List<User> findAll(){
         return userRepository.findAll();
     }
+
+    public void update(UUID id, User user){
+        if(userRepository.existsById(id)){
+            userRepository.save(user);
+        } else {
+            throw new RuntimeException("User with id " + id + " not found");
+        }
+
+    }
 }

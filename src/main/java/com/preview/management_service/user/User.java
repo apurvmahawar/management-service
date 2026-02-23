@@ -9,7 +9,8 @@ import java.util.UUID;
 public record User(
         @Id
         UUID id,
-        String name,
+        String firstName,
+        String lastName,
         String email,
         Role role
 ) {

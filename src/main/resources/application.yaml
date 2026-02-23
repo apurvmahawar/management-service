@@ -2,7 +2,6 @@ spring:
   application:
     name: management-service
 
-  data:
-    mongodb:
-      uri: mongodb://localhost:27017/management-service
-      uuid-representation: standard
+  mongodb:
+    uri: mongodb://localhost:27017/management-service
+    uuid-representation: standard

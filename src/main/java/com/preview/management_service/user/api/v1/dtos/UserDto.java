@@ -1,10 +1,13 @@
 package com.preview.management_service.user.api.v1.dtos;
 
-import com.preview.management_service.user.Role;
+
+import java.util.UUID;
 
 public record UserDto(
-        String name,
+        UUID id,
+        String firstName,
+        String lastName,
         String email,
-        Role role
+        RoleDto role
 ) {
 }
